@@ -19,6 +19,7 @@ A simple, mobile-friendly website for reading Shiva stotras in Sanskrit (Devanag
 ## Features
 
 - Shareable link for every stotra (the URL updates when you pick one)
+- Read in **Devanagari**, **Devanagari + IAST** (romanised line under each verse), **IAST** only, or **easy English letters** (e.g. *namaameeshameeshaana*). Your choice is remembered
 - Adjustable text size (A− / A+), remembered between visits
 - Light and dark mode (follows your device setting, or toggle it)
 - Print-friendly: printing shows only the stotra text
@@ -38,7 +39,8 @@ then visit http://localhost:8000.
 
 - `index.html`: page structure and all stotra texts
 - `styles.css`: styles, including the dark-mode and print styles
-- `script.js`: stotra selection, URL links, text size and theme
+- `script.js`: stotra selection, URL links, text size, theme and script switching
+- `translit.js`: Devanagari to IAST / easy-roman converter (no dependencies)
 - `shiva.jpeg` / `shiva.webp`: header image (the WebP is a smaller copy served to modern browsers)
 
 ## Corrections
