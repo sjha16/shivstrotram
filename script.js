@@ -79,4 +79,70 @@
 
   prefersDark.addEventListener('change', updateThemeButton);
   updateThemeButton();
+
+  // ---- Script: Devanagari / IAST / easy roman ----
+  const scriptSelect = document.getElementById('scriptSelect');
+  const verses = document.querySelectorAll('.shloka .verse');
+  const titles = document.querySelectorAll('.shloka h2, .shloka h3, #intro a');
+  const options = select.querySelectorAll('option[value]:not([value=""])');
+  const MODES = ['deva', 'deva-iast', 'iast', 'simple'];
+
+  // Remember the original Devanagari of every element we rewrite.
+  const original = new Map();
+  verses.forEach((el) => original.set(el, el.innerHTML));
+  titles.forEach((el) => original.set(el, el.innerHTML));
+  options.forEach((el) => original.set(el, el.textContent));
+
+  // Transliterate only the text between tags (the markup is just <br>).
+  function convertHTML(html, scheme) {
+    return html.replace(/(^|>)([^<]+)/g, (m, tag, text) => tag + Translit.convert(text, scheme));
+  }
+
+  function setLatin(el, on) {
+    if (on) el.setAttribute('lang', 'sa-Latn');
+    else el.removeAttribute('lang');
+  }
+
+  function applyScript(mode) {
+    if (!MODES.includes(mode)) mode = 'deva';
+    const roman = mode === 'iast' || mode === 'simple';
+    const scheme = mode === 'simple' ? 'simple' : 'iast';
+
+    verses.forEach((el) => {
+      const html = original.get(el);
+      if (mode === 'deva') {
+        el.innerHTML = html;
+      } else if (mode === 'deva-iast') {
+        el.innerHTML = html + '<span class="translit" lang="sa-Latn">' + convertHTML(html, 'iast') + '</span>';
+      } else {
+        el.innerHTML = convertHTML(html, scheme);
+      }
+      setLatin(el, roman);
+    });
+
+    titles.forEach((el) => {
+      el.innerHTML = roman ? convertHTML(original.get(el), scheme) : original.get(el);
+      setLatin(el, roman);
+    });
+
+    options.forEach((el) => {
+      el.textContent = roman ? Translit.convert(original.get(el), scheme) : original.get(el);
+    });
+
+    scriptSelect.value = mode;
+    root.dataset.script = mode;
+  }
+
+  scriptSelect.addEventListener('change', () => {
+    applyScript(scriptSelect.value);
+    save('script', scriptSelect.value);
+  });
+
+  let savedScript = 'deva';
+  try {
+    savedScript = localStorage.getItem('script') || 'deva';
+  } catch (e) {
+    /* ignore */
+  }
+  applyScript(savedScript);
 })();

@@ -14,7 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:wght@400;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script>
     // Apply saved theme/font size before first paint to avoid a flash.
@@ -48,6 +48,14 @@
         <option value="shivPanchaksharaStotram">शिव पंचाक्षर स्तोत्र</option>
         <option value="shivaRaksha">शिवरक्षास्तोत्रम्</option>
         <option value="shivamanaspooja">श्रीशिवमानसपूजा</option>
+      </select>
+
+      <label for="scriptSelect" class="script-label">Script:</label>
+      <select id="scriptSelect">
+        <option value="deva">देवनागरी</option>
+        <option value="deva-iast">देवनागरी + IAST</option>
+        <option value="iast">IAST (romanised)</option>
+        <option value="simple">English letters (easy)</option>
       </select>
 
       <div class="controls" role="group" aria-label="Reading options">
@@ -331,6 +339,7 @@
     <p>Shiv Bhakti · <a href="https://github.com/sjha16/shivstrotram">Source on GitHub</a></p>
   </footer>
 
+  <script src="translit.js"></script>
   <script src="script.js"></script>
 </body>
 

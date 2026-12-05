@@ -106,7 +106,7 @@ h3 {
 }
 
 .shloka {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 120px;
 }
 
 .toolbar label {
@@ -196,6 +196,31 @@ select:hover {
   line-height: 1.9;
 }
 
+/* Transliteration */
+[lang="sa-Latn"],
+.translit {
+  font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+  /* Sanskrit compounds can be very long without spaces */
+  overflow-wrap: anywhere;
+}
+
+.verse[lang="sa-Latn"] {
+  font-size: calc(1.15rem * var(--font-scale));
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.translit {
+  display: block;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--accent-soft);
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
 footer {
   margin-top: 40px;
   padding-top: 16px;
@@ -222,13 +247,16 @@ footer a {
     white-space: nowrap;
   }
 
-  .toolbar select {
+  #shlokaSelect {
+    flex: 1 1 100%;
+  }
+
+  #scriptSelect {
     flex: 1;
     min-width: 0;
   }
 
   .toolbar {
-    flex-wrap: nowrap;
     gap: 6px;
   }
 
