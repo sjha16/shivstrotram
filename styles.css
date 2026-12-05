@@ -2,6 +2,7 @@
   --font-scale: 1;
   --bg: #fbf3e9;
   --card: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.9);
   --text: #2b1a14;
   --muted: #6b4f45;
   --accent: #7a1f2b;      /* maroon: ~9:1 contrast on --bg */
@@ -16,6 +17,7 @@
 :root[data-theme="dark"] {
   --bg: #17110f;
   --card: #241b18;
+  --card-glass: rgba(30, 22, 20, 0.86);
   --text: #f3e6d8;
   --muted: #c4ad9f;
   --accent: #f2a65a;
@@ -28,6 +30,7 @@
   :root:not([data-theme="light"]) {
     --bg: #17110f;
     --card: #241b18;
+  --card-glass: rgba(30, 22, 20, 0.86);
     --text: #f3e6d8;
     --muted: #c4ad9f;
     --accent: #f2a65a;
@@ -171,7 +174,9 @@ select:hover {
 .intro a {
   display: block;
   padding: 12px 16px;
-  background: var(--card);
+  background: var(--card-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: var(--accent);
   text-decoration: none;
   font-size: 1.15rem;
@@ -200,7 +205,9 @@ select:hover {
 .verse {
   margin: 14px 0;
   padding: 14px 18px;
-  background: var(--card);
+  background: var(--card-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   border-radius: 12px;
   box-shadow: var(--shadow);
   font-size: calc(1.25rem * var(--font-scale));
@@ -288,45 +295,31 @@ footer a {
   animation-delay: -3s;
 }
 
-.halo {
-  position: absolute;
-  left: 50%;
-  top: 4vh;
-  width: min(95vmin, 760px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 170, 60, 0.35) 0%, rgba(255, 120, 40, 0.12) 40%, transparent 68%);
-}
-
-.cosmos-shiva {
-  position: absolute;
-  left: 50%;
-  top: 8vh;
-  width: min(72vmin, 580px);
-  height: auto;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  opacity: 0.3;
-  -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 70%);
-  mask-image: radial-gradient(circle, #000 45%, transparent 70%);
-}
-
+/* Earth: large, centred, tilted on its axis, lit from the upper right */
 .earth {
   position: absolute;
   left: 50%;
-  bottom: max(-24vmin, -200px);
-  width: min(62vmin, 520px);
+  top: 50%;
+  width: min(88vmin, 820px);
   aspect-ratio: 1;
-  transform: translateX(-50%);
+  transform: translate(-50%, -42%);
   border-radius: 50%;
   overflow: hidden;
+  background: #06122b;
   box-shadow:
-    0 0 40px 8px rgba(90, 170, 255, 0.45),
-    0 0 120px 30px rgba(60, 120, 255, 0.2);
+    0 0 25px 4px rgba(120, 190, 255, 0.55),   /* thin bright atmosphere */
+    0 0 90px 25px rgba(60, 130, 255, 0.28),   /* wide soft glow */
+    0 0 220px 60px rgba(40, 90, 220, 0.15);
 }
 
-/* Two copies of the map side by side, slid left-to-right forever */
+/* The map sits in a frame rotated by Earth's axial tilt (23.4 degrees) */
+.earth-tilt {
+  position: absolute;
+  inset: -20%;
+  transform: rotate(-23.4deg);
+}
+
+/* Two copies of the map side by side, slid west-to-east forever */
 .earth-map {
   position: absolute;
   top: 0;
@@ -335,31 +328,38 @@ footer a {
   height: 100%;
   background: url("earth.webp") repeat-x;
   background-size: 50% 100%;
-  animation: earth-spin 80s linear infinite;
+  animation: earth-spin 60s linear infinite;
   will-change: transform;
+  filter: saturate(1.15) contrast(1.05);
 }
 
-/* Day/night shading and atmosphere to make the disc look like a sphere */
+/* Sunlight from the upper right, night side, and atmospheric rim */
 .earth::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.25) 0%, transparent 35%),
-    radial-gradient(circle at 40% 40%, transparent 45%, rgba(0, 0, 20, 0.85) 78%);
-  box-shadow: inset 0 0 25px rgba(140, 200, 255, 0.6);
+    radial-gradient(circle at 70% 28%, rgba(255, 255, 240, 0.35) 0%, rgba(255, 255, 240, 0.08) 22%, transparent 40%),
+    linear-gradient(115deg, rgba(0, 4, 18, 0.92) 0%, rgba(0, 4, 18, 0.75) 30%, rgba(0, 4, 18, 0.15) 55%, transparent 70%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(0, 8, 30, 0.55) 72%);
+  box-shadow:
+    inset -18px 14px 40px rgba(150, 210, 255, 0.55),
+    inset 8px -6px 30px rgba(0, 0, 0, 0.8);
 }
 
-/* Wide screens: Earth rises in the lower-right corner, beside the text */
-@media (min-width: 900px) {
-  .earth {
-    left: auto;
-    right: max(-8vmin, -90px);
-    bottom: max(-10vmin, -110px);
-    width: min(58vmin, 560px);
-    transform: none;
-  }
+/* Sun flare just off the lit edge */
+.earth::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 6%;
+  top: 6%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 240, 200, 0.35) 25%, transparent 65%);
+  filter: blur(2px);
 }
 
 @keyframes earth-spin {

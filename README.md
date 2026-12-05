@@ -24,7 +24,7 @@ A simple, mobile-friendly website for reading Shiva stotras in Sanskrit (Devanag
 - Light and dark mode (follows your device setting, or toggle it)
 - Print-friendly: printing shows only the stotra text
 - Clear Devanagari rendering with the Noto Serif Devanagari font
-- Night-sky background with Shiva and a slowly revolving Earth (the animation stops if your device is set to reduce motion)
+- Night-sky background with a slowly revolving, tilted Earth (the animation stops if your device is set to reduce motion)
 
 ## Running locally
 
