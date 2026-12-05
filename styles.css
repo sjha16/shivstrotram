@@ -2,17 +2,22 @@
   --font-scale: 1;
   --bg: #fbf3e9;
   --card: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.9);
   --text: #2b1a14;
   --muted: #6b4f45;
   --accent: #7a1f2b;      /* maroon: ~9:1 contrast on --bg */
   --accent-soft: #e9c9a4;
   --shadow: 0 1px 3px rgba(60, 20, 10, 0.12);
+  --on-scene: #f7d98b;          /* gold text directly on the night sky */
+  --on-scene-muted: #e6dacd;
+  --scene-line: rgba(247, 217, 139, 0.3);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
   --bg: #17110f;
   --card: #241b18;
+  --card-glass: rgba(30, 22, 20, 0.86);
   --text: #f3e6d8;
   --muted: #c4ad9f;
   --accent: #f2a65a;
@@ -25,6 +30,7 @@
   :root:not([data-theme="light"]) {
     --bg: #17110f;
     --card: #241b18;
+  --card-glass: rgba(30, 22, 20, 0.86);
     --text: #f3e6d8;
     --muted: #c4ad9f;
     --accent: #f2a65a;
@@ -42,10 +48,14 @@ html {
   scroll-behavior: smooth;
 }
 
+html {
+  background: #05050c;
+}
+
 body {
   margin: 0;
   padding: 20px 16px 40px;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: "Noto Serif Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
   text-align: center;
@@ -63,16 +73,17 @@ footer {
 .hero {
   width: 200px;
   height: auto;
-  border: 4px solid var(--accent);
+  border: 4px solid var(--on-scene);
   border-radius: 50%;
-  box-shadow: var(--shadow);
+  box-shadow: 0 0 30px rgba(255, 190, 90, 0.55);
 }
 
 h1,
 h2,
 h3 {
-  color: var(--accent);
+  color: var(--on-scene);
   line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 h1 {
@@ -97,12 +108,15 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--accent-soft);
+  padding: 10px;
+  border-bottom: 1px solid var(--scene-line);
+  border-radius: 0 0 12px 12px;
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--bg);
+  background: rgba(10, 8, 24, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .shloka {
@@ -110,7 +124,7 @@ h3 {
 }
 
 .toolbar label {
-  color: var(--muted);
+  color: var(--on-scene-muted);
 }
 
 select,
@@ -160,7 +174,9 @@ select:hover {
 .intro a {
   display: block;
   padding: 12px 16px;
-  background: var(--card);
+  background: var(--card-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: var(--accent);
   text-decoration: none;
   font-size: 1.15rem;
@@ -173,7 +189,8 @@ select:hover {
 }
 
 .intro p {
-  color: var(--muted);
+  color: var(--on-scene-muted);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 /* Stotras */
@@ -188,7 +205,9 @@ select:hover {
 .verse {
   margin: 14px 0;
   padding: 14px 18px;
-  background: var(--card);
+  background: var(--card-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   border-radius: 12px;
   box-shadow: var(--shadow);
   font-size: calc(1.25rem * var(--font-scale));
@@ -224,9 +243,10 @@ select:hover {
 footer {
   margin-top: 40px;
   padding-top: 16px;
-  border-top: 1px solid var(--accent-soft);
+  border-top: 1px solid var(--scene-line);
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--on-scene-muted);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 footer p {
@@ -234,7 +254,129 @@ footer p {
 }
 
 footer a {
-  color: var(--accent);
+  color: var(--on-scene);
+}
+
+/* ---- Background scene ---- */
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 25%, #2b1745 0%, #110c24 45%, #05050c 100%);
+}
+
+/* Soft darkening so text on the sky stays readable */
+.cosmos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35));
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #ffe9b0, transparent),
+    radial-gradient(1px 1px at 230px 180px, #fff, transparent),
+    radial-gradient(1px 1px at 50px 220px, #cfe3ff, transparent);
+  background-size: 260px 260px;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+.stars-far {
+  background-size: 170px 170px;
+  opacity: 0.5;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+/* Earth: large, centred, tilted on its axis, lit from the upper right */
+.earth {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88vmin, 820px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -42%);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #06122b;
+  box-shadow:
+    0 0 25px 4px rgba(120, 190, 255, 0.55),   /* thin bright atmosphere */
+    0 0 90px 25px rgba(60, 130, 255, 0.28),   /* wide soft glow */
+    0 0 220px 60px rgba(40, 90, 220, 0.15);
+}
+
+/* The map sits in a frame rotated by Earth's axial tilt (23.4 degrees) */
+.earth-tilt {
+  position: absolute;
+  inset: -20%;
+  transform: rotate(-23.4deg);
+}
+
+/* Two copies of the map side by side, slid west-to-east forever */
+.earth-map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400%;
+  height: 100%;
+  background: url("earth.webp") repeat-x;
+  background-size: 50% 100%;
+  animation: earth-spin 60s linear infinite;
+  will-change: transform;
+  filter: saturate(1.15) contrast(1.05);
+}
+
+/* Sunlight from the upper right, night side, and atmospheric rim */
+.earth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 70% 28%, rgba(255, 255, 240, 0.35) 0%, rgba(255, 255, 240, 0.08) 22%, transparent 40%),
+    linear-gradient(115deg, rgba(0, 4, 18, 0.92) 0%, rgba(0, 4, 18, 0.75) 30%, rgba(0, 4, 18, 0.15) 55%, transparent 70%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(0, 8, 30, 0.55) 72%);
+  box-shadow:
+    inset -18px 14px 40px rgba(150, 210, 255, 0.55),
+    inset 8px -6px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Sun flare just off the lit edge */
+.earth::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 6%;
+  top: 6%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 240, 200, 0.35) 25%, transparent 65%);
+  filter: blur(2px);
+}
+
+@keyframes earth-spin {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .earth-map,
+  .stars {
+    animation: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -274,6 +416,7 @@ footer a {
 }
 
 @media print {
+  .cosmos,
   .hero,
   .toolbar,
   .intro,
@@ -281,10 +424,17 @@ footer a {
     display: none;
   }
 
+  html,
   body {
     background: #fff;
     color: #000;
     padding: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-shadow: none;
   }
 
   h1,
